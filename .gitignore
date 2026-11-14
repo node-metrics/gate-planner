@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+gate.db
+.env
+.vercel
