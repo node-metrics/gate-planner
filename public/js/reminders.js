@@ -73,10 +73,22 @@ Views.settings = function () {
         <div class="wide"><button type="submit">Save settings</button></div>
       </form></div>
 
-    <div class="card" style="margin-top:14px"><h2>Session</h2>
-      <button type="button" id="st-logout">Log out</button></div>`;
+    <div class="card" style="margin-top:14px"><h2>Password</h2>
+      <form id="pw-form" class="form">
+        <label>Current password<input type="password" id="pw-old" autocomplete="current-password" required></label>
+        <label>New password (6+ characters)<input type="password" id="pw-new" autocomplete="new-password" minlength="6" required></label>
+        <label>Repeat new password<input type="password" id="pw-new2" autocomplete="new-password" required></label>
+        <div class="wide"><button type="submit">Change password</button></div>
+      </form>
+      <div class="actions" style="margin-top:14px"><button type="button" id="st-logout">Log out</button></div></div>`;
 
   const $ = id => document.getElementById(id);
+  $("pw-form").onsubmit = async e => {
+    e.preventDefault();
+    if ($("pw-new").value !== $("pw-new2").value) return toast("The new passwords do not match.");
+    try { await Api.post("/api/change-password", { current: $("pw-old").value, new: $("pw-new").value }); toast("Password changed."); e.target.reset(); }
+    catch (err) { toast(String(err.message).includes("401") ? "Current password is wrong." : "Could not change the password."); }
+  };
   $("st-logout").onclick = async () => { await guard(() => Api.post("/api/logout", {})); location.reload(); };
   $("st-enable").onclick = async () => {
     if (!("Notification" in window)) return toast("This browser does not support notifications.");
