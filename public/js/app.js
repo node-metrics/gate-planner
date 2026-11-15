@@ -49,8 +49,7 @@ function renderDashboard() {
 
   view.innerHTML = `
     <h1>Dashboard</h1>
-    <p class="muted">GATE 2027 · Computer Science and Information Technology</p>
-
+    
     <div class="card">
       <div class="row"><h2>Overall syllabus completion</h2><strong>${all.pct}%</strong></div>
       ${bar(all.pct)}
