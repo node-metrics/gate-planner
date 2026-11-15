@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, notify, routes
+from . import notify, routes
 from .database import init_db
 
 IS_VERCEL = bool(os.getenv("VERCEL"))
@@ -29,8 +29,6 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="GATE 2027 Planner", lifespan=lifespan)
-app.middleware("http")(auth.auth_middleware)
-app.include_router(auth.router)
 app.include_router(routes.router)
 app.include_router(notify.router)
 if not IS_VERCEL:
